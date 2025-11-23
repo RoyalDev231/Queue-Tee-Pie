@@ -4,11 +4,40 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        // Create a bunch of objects that conform to the Cutie interface
+        Puppy puppy = new Puppy();
+        Kitty kitty = new Kitty();
+        PygmyMarmoset marmoset = new PygmyMarmoset();
+
+        // Create a queue data structure
+        QueueTees queue = new QueueTees(3);
+
+        // The size of the queue should equal zero since there are no objects in it
+        System.out.println("Initial size: " + queue.size());
+
+        // Add the cuties to the queue
+        queue.enqueue(puppy);
+        queue.enqueue(kitty);
+        queue.enqueue(marmoset);
+
+        // The size of the queue should equal three since there are three objects in it
+        System.out.println("Size after enqueues: " + queue.size());
+
+        // Try to enqueue one more to see the "full" message
+        queue.enqueue(new Puppy());
+
+        // The first dequeue should return the puppy
+        System.out.println("First dequeue:  " + queue.dequeue());
+
+        // The second dequeue should return the kitty
+        System.out.println("Second dequeue: " + queue.dequeue());
+
+        // The third dequeue should return the pygmy marmoset
+        System.out.println("Third dequeue:  " + queue.dequeue());
+
+        // Dequeuing when empty
+        System.out.println("Fourth dequeue (empty): " + queue.dequeue());
     }
 }
